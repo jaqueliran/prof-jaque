@@ -7,7 +7,7 @@
 <title>Mini-lição · Por que você entende inglês e trava na hora de falar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0b0b10; --bg-soft:#14141b; --line:#24242e;
@@ -20,15 +20,18 @@
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
   body{
     margin:0; overflow-x:hidden; background:var(--bg); color:var(--ink);
+    background-image:url("deco-alt-e.svg"); background-repeat:repeat; background-attachment:fixed; background-size:540px 540px;
     font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
     font-size:18px; line-height:1.7; font-weight:300; letter-spacing:.01em;
     -webkit-font-smoothing:antialiased;
   }
+  .wrap{ background: var(--bg); }
   .wrap{max-width:var(--max); margin:0 auto; padding:0 24px}
   a{color:var(--green)}
   h1,h2,h3{font-weight:600; line-height:1.25; letter-spacing:-.015em}
-  h1{font-size:clamp(1.75rem,4.4vw,2.6rem); margin:0 0 18px}
-  h2{font-size:clamp(1.3rem,2.6vw,1.7rem); margin:56px 0 14px}
+  h1,h2{font-family:"Pirata One","Lexend",serif; font-weight:400; letter-spacing:0}
+  h1{font-size:clamp(2.1rem,5vw,3.2rem); margin:0 0 18px; line-height:1.08}
+  h2{font-size:clamp(1.5rem,3vw,2.1rem); margin:56px 0 14px; line-height:1.12}
   h3{font-size:1.05rem; font-weight:500; margin:0 0 8px}
   p{margin:0 0 16px}
   strong{font-weight:500}
