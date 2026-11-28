@@ -358,7 +358,7 @@
         <strong>Prefere turma?</strong> As turmas de 2 a 5 pessoas começam a partir de 18 de janeiro e têm
         uma aba própria, com preço e lista de interesse.
         <br><br>
-        <a href="#turmas" data-panel="turmas">Ver a aba de turmas →</a>
+        <a href="#turma-como" data-panel="turmas">Ver a aba de turmas →</a>
       </div>
       <div class="actions" style="margin-top:26px">
         <a class="btn" href="https://wa.me/5511959305906?text=Oi%2C%20Jaque!%20Quero%20agendar%20uma%20aula%20teste.">Agendar aula teste</a>
@@ -462,7 +462,7 @@
 
 <div id="painel-turmas" class="panel" hidden>
 
-<section id="turmas">
+<section id="turma-como">
   <div class="wrap">
     <h2>Como é a turma</h2>
     <p class="lead">Turma pequena, com gente no mesmo ponto que você — e horário que caiba na vida de todo mundo.</p>
@@ -618,8 +618,8 @@
     });
 
     var inicial = (location.hash || '').replace('#', '');
-    if (inicial === 'turmas' || inicial === 'individual') {
-      mostrar(inicial);
+    if (inicial === 'turmas' || inicial === 'individual' || inicial === 'turma-como' || inicial === 'faq-turmas') {
+      mostrar('turmas');
       window.scrollTo(0, 0);
     } else {
       mostrar('individual');
