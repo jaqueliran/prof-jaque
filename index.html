@@ -618,7 +618,12 @@
     });
 
     var inicial = (location.hash || '').replace('#', '');
-    mostrar(inicial === 'turmas' ? 'turmas' : 'individual');
+    if (inicial === 'turmas' || inicial === 'individual') {
+      mostrar(inicial);
+      window.scrollTo(0, 0);
+    } else {
+      mostrar('individual');
+    }
   })();
 </script>
 
