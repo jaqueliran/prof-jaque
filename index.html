@@ -218,6 +218,20 @@
     section { padding: 56px 0; }
   }
 
+
+  /* ---------- seletor de modalidade ---------- */
+  .switch { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 26px; }
+  .switch button {
+    font: inherit; font-size: 0.98rem; cursor: pointer; padding: 13px 26px;
+    border-radius: 999px; border: 1px solid var(--line); background: transparent;
+    color: var(--ink); transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .switch button:hover { border-color: var(--green-strong); }
+  .switch button[aria-selected="true"] {
+    background: var(--green-strong); border-color: var(--green-strong); color: #f2f0ea; font-weight: 500;
+  }
+  .panel[hidden], .vagas[hidden] { display: none; }
+
   /* --- fundo decorativo: glifos, runas, piercings e tatuagem old school --- */
   body{
     background-image: url("deco-alt-e.svg");
@@ -234,13 +248,14 @@
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Aulas individuais · online</span>
+      <span class="eyebrow">Aulas de inglês · online</span>
       <h1>Inglês do seu jeito: aula feita para a <em>sua cabeça</em>, não para um aluno ideal.</h1>
-      <p class="lead">Aulas de 1h, online, no seu ritmo — de quem nunca estudou a quem já entende bastante e trava na hora de falar. O foco é o mesmo: fazer você falar com confiança.</p>
-      <div class="vagas"><span class="dot"></span> 4 vagas abertas</div>
-      <div class="actions">
-        <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+      <p class="lead">Individual ou em turma pequena: 1 hora, online, no seu ritmo — de quem nunca estudou a quem já entende bastante e trava na hora de falar. O foco é o mesmo: fazer você falar com confiança.</p>
+      <div class="switch" role="tablist" aria-label="Escolha a modalidade">
+        <button type="button" role="tab" data-panel="individual" aria-selected="true">Aulas individuais</button>
+        <button type="button" role="tab" data-panel="turmas" aria-selected="false">Turmas</button>
       </div>
+      <div class="vagas" id="vagas-individual"><span class="dot"></span> 4 vagas individuais abertas</div>
     </div>
     <div class="hero-photo">
       <img src="jaque.jpg" alt="Jaque, professora de inglês">
@@ -270,7 +285,7 @@
       <div class="nao">
         <h3><span class="mark">✕</span> Não é para você se…</h3>
         <ul class="plain">
-          <li>procura turma grande — trabalho com turma pequena, e no momento não há turma aberta</li>
+          <li>procura turma grande — minhas turmas têm no máximo 5 pessoas, e as próximas só a partir de 18 de janeiro</li>
           <li>quer uma prof que não se interesse pela sua vida e pelos detalhes que te tornam quem você é — e pelo que você quer se tornar, porque o inglês pode ser um caminho disso</li>
           <li>espera prova e boletim, como na escola</li>
           <li>espera um método pronto, igual para todo mundo</li>
@@ -280,6 +295,8 @@
     </div>
   </div>
 </section>
+
+<div id="painel-individual" class="panel">
 
 <section id="como-funciona">
   <div class="wrap">
@@ -338,10 +355,10 @@
       <h2>Preço e condições</h2>
       <p class="lead">Sem matrícula, sem taxa de adesão e sem pacote anual obrigatório.</p>
       <div class="note" style="margin-top:26px">
-        <strong>Turma em grupo: fechada no momento.</strong> As vagas de turma vão depender da minha
-        disponibilidade em 2027 — não consigo garantir nada agora. Mas quem entrar na lista de interesse é
-        convidado primeiro.<br><br>
-        <a href="https://tinyurl.com/2cah8h4n" target="_blank" rel="noopener">Entrar na lista de interesse em turmas →</a>
+        <strong>Prefere turma?</strong> As turmas de 2 a 5 pessoas começam a partir de 18 de janeiro e têm
+        uma aba própria, com preço e lista de interesse.
+        <br><br>
+        <a href="#turmas" data-panel="turmas">Ver a aba de turmas →</a>
       </div>
       <div class="actions" style="margin-top:26px">
         <a class="btn" href="https://wa.me/5511959305906?text=Oi%2C%20Jaque!%20Quero%20agendar%20uma%20aula%20teste.">Agendar aula teste</a>
@@ -440,6 +457,170 @@
     </div>
   </div>
 </section>
+
+</div><!-- /painel-individual -->
+
+<div id="painel-turmas" class="panel" hidden>
+
+<section id="turmas">
+  <div class="wrap">
+    <h2>Como é a turma</h2>
+    <p class="lead">Turma pequena, com gente no mesmo ponto que você — e horário que caiba na vida de todo mundo.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>De 2 a 5 pessoas</h3>
+        <p>Duas já é turma. Cinco é o limite: acima disso vira plateia e ninguém fala.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>Material incluído</h3>
+        <p>Todo o material está incluído no valor — livros de apoio, música, vídeos e jogos.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Horário definido pela turma</h3>
+        <p>Eu junto a disponibilidade de quem está na lista e proponho o horário que atende a maioria. Sábado só de manhã.</p>
+      </div>
+    </div>
+    <div class="note">
+      <strong>Sem data marcada: as próximas turmas começam a partir de 18 de janeiro.</strong> Quem está na
+      lista é avisado quando houver disponibilidade, e a vaga fica com quem pagar o primeiro mês primeiro —
+      eu não trabalho com reserva.
+    </div>
+  </div>
+</section>
+
+<section id="turmas-preco">
+  <div class="wrap price-wrap">
+    <div>
+      <h2>Preço e formato</h2>
+      <p class="lead">A partir de R$ 175 por mês. O valor final depende de quantas aulas no mês e do formato que a turma desenhar comigo.</p>
+      <p>O formato pode ser híbrido: parte ao vivo e parte em tarefas e conteúdo entre os encontros, montado a partir do que a turma tem em comum.</p>
+      <div class="actions" style="margin-top:26px">
+        <a class="btn" href="https://tinyurl.com/2cah8h4n" target="_blank" rel="noopener">Entrar na lista de interesse</a>
+      </div>
+    </div>
+    <div class="price">
+      <div class="big">R$ 175 <small>/ mês, a partir</small></div>
+      <dl>
+        <dt>Turma</dt>
+        <dd>De 2 a 5 pessoas</dd>
+        <dt>Encontro</dt>
+        <dd>1 hora, online</dd>
+        <dt>Material</dt>
+        <dd>Incluído no valor</dd>
+        <dt>Vagas</dt>
+        <dd>Por ordem de pagamento do primeiro mês. Sem reserva.</dd>
+        <dt>Início</dt>
+        <dd>A partir de 18 de janeiro</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="faq-turmas">
+  <div class="wrap">
+    <h2>Perguntas frequentes sobre as turmas</h2>
+    <div style="margin-top:28px">
+      <details>
+        <summary>Quando as turmas abrem?</summary>
+        <p>A partir de 18 de janeiro. Não tem data fechada: eu monto o grupo quando houver gente suficiente e um horário que sirva, e aviso quem está na lista.</p>
+      </details>
+      <details>
+        <summary>Quantas pessoas por turma?</summary>
+        <p>De 2 a 5. Com 2 já é turma; 5 é o limite, porque acima disso vira plateia e ninguém fala.</p>
+      </details>
+      <details>
+        <summary>Como eu garanto minha vaga?</summary>
+        <p>Por ordem de pagamento do primeiro mês. Não trabalho com reserva: quando a turma abrir, aviso todo mundo da lista ao mesmo tempo e a vaga fica com quem pagar primeiro.</p>
+      </details>
+      <details>
+        <summary>Quanto vai custar?</summary>
+        <p>A partir de R$ 175 por mês. O valor final depende de quantas aulas no mês e do formato que a turma desenhar junto comigo. Por isso a lista pergunta a faixa que cabe no seu orçamento — é com isso que eu fecho o desenho, e não é compromisso de compra.</p>
+      </details>
+      <details>
+        <summary>Que dia e horário?</summary>
+        <p>Sai da disponibilidade de quem está na lista. É para isso que a pergunta de dias e períodos existe: eu cruzo as respostas e proponho o horário que atende a maioria. Sábado eu só tenho manhã.</p>
+      </details>
+      <details>
+        <summary>O material está incluído?</summary>
+        <p>Sim, todo o material está incluído no valor.</p>
+      </details>
+      <details>
+        <summary>Como é a aula?</summary>
+        <p>1 hora, online, com material estruturado e foco em fazer você falar. O formato pode ser híbrido: parte ao vivo e parte em tarefas e conteúdo entre os encontros, desenhado a partir do que a turma tem em comum.</p>
+      </details>
+      <details>
+        <summary>E se eu faltar?</summary>
+        <p>A aula acontece mesmo com uma pessoa presente. Quem falta recebe o conteúdo e, quando houver, a gravação da aula pelo WhatsApp, para não perder o fio.</p>
+      </details>
+      <details>
+        <summary>Dá para fazer aula individual?</summary>
+        <p>Dá, e tem vaga agora. A aba "Aulas individuais" tem preço e o botão do WhatsApp — a lista de turmas é só para quem quer grupo.</p>
+      </details>
+      <details>
+        <summary>E se eu não puder no horário que abrir?</summary>
+        <p>Continua na lista para a próxima turma. Não perco seu contato e te aviso de novo.</p>
+      </details>
+      <details>
+        <summary>Preciso saber inglês para entrar?</summary>
+        <p>Não. Abro turma de qualquer nível que tenha gente interessada; iniciante é o mais provável, mas não é o único. Eu monto grupos de nível parecido.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>Quer entrar na lista?</h2>
+    <p>São 19 perguntas, umas 4 a 5 minutos. Quem responde é avisado assim que houver disponibilidade.</p>
+    <div class="actions">
+      <a class="btn" href="https://tinyurl.com/2cah8h4n" target="_blank" rel="noopener">Entrar na lista de turmas</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /painel-turmas -->
+
+<script>
+  (function () {
+    var botoes = Array.prototype.slice.call(document.querySelectorAll('.switch button'));
+    var paineis = {
+      individual: document.getElementById('painel-individual'),
+      turmas: document.getElementById('painel-turmas')
+    };
+    var vagas = document.getElementById('vagas-individual');
+
+    function mostrar(alvo) {
+      if (!paineis[alvo]) alvo = 'individual';
+      Object.keys(paineis).forEach(function (k) {
+        paineis[k].hidden = (k !== alvo);
+      });
+      botoes.forEach(function (b) {
+        b.setAttribute('aria-selected', String(b.dataset.panel === alvo));
+      });
+      if (vagas) vagas.hidden = (alvo !== 'individual');
+      if (history.replaceState) history.replaceState(null, '', '#' + alvo);
+    }
+
+    botoes.forEach(function (b) {
+      b.addEventListener('click', function () { mostrar(b.dataset.panel); });
+    });
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('[data-panel]');
+      if (!link || link.tagName === 'BUTTON') return;
+      e.preventDefault();
+      mostrar(link.dataset.panel);
+      var topo = document.querySelector('.switch');
+      if (topo) topo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    var inicial = (location.hash || '').replace('#', '');
+    mostrar(inicial === 'turmas' ? 'turmas' : 'individual');
+  })();
+</script>
 
 <footer>
   <div class="wrap">
